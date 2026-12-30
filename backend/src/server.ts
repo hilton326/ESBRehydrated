@@ -170,7 +170,7 @@ async function main() {
             // Fetch recent messages from database (so the new client may see them)
             try {
                 // Retrieve last {count} messages from the database (count can be any integer)
-                const recentMessageList = await buildRecentMsgList(200);
+                const recentMessageList = await buildRecentMsgList(1000);
                 if (recentMessageList == null) throw new Error("Failed to fetch recent messages from the database");
                 
                 // Check if any senders in this list are missing profile data on the client's end

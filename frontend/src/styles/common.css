@@ -1,5 +1,33 @@
 /* COMMON.CSS: Styles for reusable components */
 
+:root {
+    /* Popup background colors */
+    --popup: rgba(1, 53, 80, 0.8);
+    --popupborder: aqua;
+
+    --error: rgba(184, 35, 82, 0.8);
+    --errorborder: rgb(255, 0, 64);
+
+    /* Button colors */
+    --button: rgb(6, 145, 244);
+    --button-hover: rgb(3, 92, 234);
+
+    --errorbutton: rgb(204, 70, 3);
+    --errorbutton-hover: rgb(165, 24, 2);
+    --errorbutton-hover-border: red;
+
+    --yesbutton: rgb(46, 169, 103);
+    --yesbutton-hover: rgb(70, 242, 150);
+    --yesbutton-hover-border: green;
+
+    --nobutton: rgb(247, 75, 75);
+    --nobutton-hover: rgb(245, 141, 141);
+    --nobutton-hover-border: rgb(243, 69, 69);
+    
+    /* Text colors */
+    --aqua: aqua;
+    --white: #fff;
+}
 /* Image container (Image.jsx) */
 .image-container {
     align-items: center;
@@ -15,7 +43,7 @@
 
 /* Clickable text / buttons */
 .button {
-    color: aqua;
+    color: var(--aqua);
     cursor: pointer;
     margin: 4px;
 }
@@ -43,11 +71,10 @@
     flex-direction: column;
     position: relative;
 
-
-    background-color: rgba(1, 53, 80, 0.8);
-    border: 2px solid cyan;
+    background-color: var(--popup);
+    border: 2px solid var(--popupborder);
     border-radius: 4px;
-    color: cyan;
+    color: var(--aqua);
 }
 /* Error popup box */
 .error-popup {
@@ -57,10 +84,10 @@
     flex-direction: column;
     position: relative;
 
-    background-color: rgba(184, 35, 82, 0.8);
-    border: 2px solid rgb(255, 0, 64);
+    background-color: var(--error);
+    border: 2px solid var(--errorborder);
     border-radius: 4px;
-    color: rgb(255, 255, 255);
+    color: var(--white);
 }
 
 /* Popup box text */
@@ -93,43 +120,43 @@
 .popup-button {
     border-style: solid;
     border-radius: 10px;
-    background-color: rgb(6, 145, 244);
+    background-color: var(--button);
     border-width: 2px;
 }
 .popup-button:hover {
-    background-color:rgb(3, 92, 234);
+    background-color: var(--button-hover);
     text-decoration: underline;
 }
 .error-popup-button {
     border-style: solid;
     border-radius: 10px;
-    background-color: rgb(204, 70, 3);
+    background-color: var(--errorbutton);
     border-width: 2px;
 }
 .error-popup-button:hover {
-    background-color:rgb(165, 24, 2);
+    background-color: var(--errorbutton-hover);
     text-decoration: underline;
-    border-color: red;
+    border-color: var(--errorbutton-hover-border);
 }
 .popup-button-yes {
     border-style: solid;
     border-radius: 10px;
-    background-color: rgb(46, 169, 103);
+    background-color: var(--yesbutton);
     border-width: 2px;
 }
 .popup-button-yes:hover {
-    background-color:rgb(70, 242, 150);
+    background-color: var(--yesbutton-hover);
     text-decoration: underline;
-    border-color: green;
+    border-color: var(--yesbutton-hover-border);
 }
 .popup-button-no {
     border-style: solid;
     border-radius: 10px;
-    background-color: rgb(247, 75, 75);
+    background-color: var(--nobutton);
     border-width: 2px;
 }
 .popup-button-no:hover {
-    background-color:rgb(245, 141, 141);
+    background-color: var(--nobutton-hover);
     text-decoration: underline;
-    border-color: rgb(243, 69, 69);
+    border-color: var(--nobutton-hover-border);
 }

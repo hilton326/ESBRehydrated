@@ -1,23 +1,23 @@
 :root {
-    --bg: rgb(0, 56, 71);
-    --panel: rgb(1, 53, 80);
-    --panel-2: rgba(0, 98, 255, 0.95);
+    /* Background colors */
+    --pagebg: rgb(0, 56, 71);
+    --chatbg: rgb(1, 53, 80);
+    --menubg: rgba(0, 98, 255, 0.95); /* 4th value is opacity */
+
+    /* Text colors */
     --aqua: aqua;
     --white: #fff;
     --blue: rgb(0, 81, 255);
     --red: red;
 }
 
-/* =========================
-   Base / Page background
-   ========================= */
 body {
-    background-color: var(--bg);
-
     /* Layout */
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Style */
+    background-color: var(--pagebg);
 }
 
 /* Page container */
@@ -28,25 +28,14 @@ body {
     width: 95vw;
     height: 95vh;
     padding: 5px;
-
-    /* Cosmetic */
+    /* Style */
     border-style: dotted;
     border-color: var(--aqua);
     border-width: 4px;
 }
 
-/* General element styling */
-.chat {
-    /* Cosmetic */
-    border-radius: 4px;
-}
-
-.chat-text {
-    margin-left: 5px;
-}
-
 /* =========================
-   Main area (80%)
+   Main area (80% of page width)
    ========================= */
 #main {
     /* Layout */
@@ -64,9 +53,8 @@ body {
     align-items: center;
     height: 70px;
     gap: 16px;
-
-    /* Cosmetic */
-    background-color: var(--panel);
+    /* Style */
+    background-color: var(--chatbg);
     border-style: solid;
     border-color: var(--white);
     border-width: 1px;
@@ -79,14 +67,13 @@ body {
     /* Layout */
     display: flex;
     flex-direction: column;
-    min-height: 0;
     height: 100%;
-
     margin-top: 5px;
+    /* The other components inside here are styled from messaging.css */
 }
 
 /* =========================
-   Sidebar area (20%)
+   Sidebar area (remaining 20% of page width)
    ========================= */
 #sidebar {
     /* Layout */
@@ -94,15 +81,12 @@ body {
     height: 99%;
     display: flex;
     flex-direction: column;
-
-    /* Cosmetic */
+    /* Style */
     border-style: dotted;
-    background-color: var(--panel);
+    background-color: var(--chatbg);
 }
 
-/* =========================
-   Profile display block
-   ========================= */
+/* Profile display block */
 #profile-display {
     /* Layout */
     display: flex;
@@ -111,8 +95,7 @@ body {
     gap: 5px;
     position: relative;
     width: 100%;
-
-    /* Cosmetic */
+    /* Style */
     border-style: solid;
     border-color: var(--white);
     border-width: 1px;
@@ -120,7 +103,7 @@ body {
     color: var(--aqua);
 }
 
-/* User settings menu opener */
+/* Profile settings menu opener */
 .profile-dropdown-button {
     cursor: pointer;
 }
@@ -128,31 +111,24 @@ body {
     color: var(--red);
 }
 
-/* =========================
-   Dropdown menu
-   ========================= */
+/* Dropdown menu */
 #profile-dropdown {
     /* Layout */
     display: flex;
     flex-direction: column;
-
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 50;
-
     gap: 8px;
+    /* Style */
+    color: var(--white);
+    background-color: var(--menubg);
     font-size: 15px;
-
-    /* Cosmetic */
-    color: var(--aqua);
-    background-color: var(--panel-2);
 }
 
-/* =========================
-   Member list
-   ========================= */
+/* Member list (people in chat) */
 #member-list {
     /* Layout */
     display: flex;
@@ -161,38 +137,30 @@ body {
     min-height: 0;
     overflow-y: auto;
     z-index: 0;
-
-    /* Cosmetic */
+    /* Style */
     color: white;
     font-size: 13px;
 }
 
 /* Each display name in member list */
-#member-info {
+.member-info {
     /* Layout */
     display: flex;
     flex-direction: row;
     margin-left: 2px;
     width: 99%;
     position: relative;
-
-    /* Cosmetic */
-    color: rgb(226, 249, 252);
+    /* Style */
     font-weight: bold;
 }
 
-/* Your own display name in the member list */
-#member-info-self {
-    /* Layout */
-    display: flex;
-    flex-direction: row;
-    margin-left: 2px;
-    width: 99%;
-    position: relative;
-
-    /* Cosmetic */
+/* Current user's name in the member list is aqua */
+.member-info-self {
     color: var(--aqua);
-    font-weight: bold;
+}
+/* And the others are white */
+.member-info-other {
+    color: var(--white);
 }
 
 #member-name-container {
